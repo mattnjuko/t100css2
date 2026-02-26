@@ -1,0 +1,867 @@
+/* =====================================================================
+   T100 London (PTO) – Njuko Registration Overhaul
+   ---------------------------------------------------------------------
+   Goal: Make Njuko registration feel like the T100 London Participate site:
+   - Dark, premium, high-contrast layout
+   - Condensed, uppercase headings
+   - Gold accent for highlights / CTAs
+   - Modern cards, tidy form fields, polished stepper
+   ---------------------------------------------------------------------
+   Notes:
+   • Njuko themes vary by template. This stylesheet targets common Njuko
+     structures AND includes safe fallbacks.
+   • If any selector doesn't hit in your instance, search your Njuko page
+     HTML for similar wrappers and alias them to the provided blocks.
+   ===================================================================== */
+
+/* ------------------------------
+   1) Design Tokens
+   ------------------------------ */
+
+:root {
+  /* Core palette (tweak to match t100triathlon.com exactly) */
+  --t100-black: #050608;
+  --t100-black-2: #0b0d12;
+  --t100-surface: #11131a;
+  --t100-surface-2: #161926;
+  --t100-white: #ffffff;
+
+  /* Accent (gold) */
+  --t100-gold: #f5b200;
+  --t100-gold-2: #ffdf7a;
+  --t100-gold-soft: rgba(245, 178, 0, 0.12);
+  --t100-gold-border: rgba(245, 178, 0, 0.55);
+
+  /* Text */
+  --t100-text: #e9edf6;
+  --t100-text-2: rgba(233, 237, 246, 0.78);
+  --t100-text-3: rgba(233, 237, 246, 0.62);
+  --t100-text-dark: #0f1116;
+  --t100-muted: #a3a9b8;
+
+  /* Borders / shadows */
+  --t100-border: rgba(255, 255, 255, 0.10);
+  --t100-border-2: rgba(255, 255, 255, 0.16);
+  --t100-shadow: 0 18px 55px rgba(0, 0, 0, 0.55);
+  --t100-shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --t100-shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.22);
+
+  /* Radius */
+  --t100-r-sm: 10px;
+  --t100-r-md: 16px;
+  --t100-r-lg: 22px;
+
+  /* Sizing */
+  --t100-max: 1100px;
+
+  /* Typography (swap to your licensed brand fonts) */
+  --t100-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --t100-font-head: "Oswald", "Impact", "Arial Narrow", system-ui, sans-serif;
+
+  /* Inputs */
+  --t100-input-bg: rgba(255, 255, 255, 0.06);
+  --t100-input-bg-focus: rgba(255, 255, 255, 0.10);
+  --t100-input-border: rgba(255, 255, 255, 0.18);
+  --t100-error: #ff4d4f;
+  --t100-success: #21c55d;
+  --t100-focus: rgba(245, 178, 0, 0.55);
+}
+
+/* Optional: automatically use dark scrollbars where supported */
+:root {
+  color-scheme: dark;
+}
+
+/* ------------------------------
+   2) Base / Reset
+   ------------------------------ */
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: var(--t100-font-body) !important;
+  background: var(--t100-black) !important;
+  color: var(--t100-text) !important;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Make sure images behave */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Links */
+a {
+  color: var(--t100-text);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 178, 0, 0.65);
+}
+
+/* ------------------------------
+   3) Njuko Page Shell
+   ------------------------------
+   Njuko wrappers differ. These selectors are intentionally broad.
+   ------------------------------ */
+
+body #root,
+body .page-wrapper,
+body .registration-wrapper,
+body .njk-wrapper,
+body .njk-page,
+body .njuko-page,
+body .app,
+body main {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 700px at 10% 0%, rgba(245, 178, 0, 0.12), transparent 60%),
+    radial-gradient(1000px 600px at 85% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
+    radial-gradient(1200px 900px at 50% 110%, rgba(245, 178, 0, 0.10), transparent 60%),
+    linear-gradient(180deg, #070812 0%, #050608 55%, #03040a 100%) !important;
+  padding: 44px 16px 70px !important;
+}
+
+/* Center content */
+body .registration-wrapper-inner,
+body .form-page-container,
+body .content-container,
+body .container,
+body .main-container,
+body .njk-container,
+body .njk-content,
+body .njk-main {
+  max-width: var(--t100-max);
+  margin: 0 auto !important;
+}
+
+/* Optional: hide provider branding if present (keep if you want it) */
+body header.site-header,
+body .provider-logo,
+body .branding-footer,
+body .powered-by,
+body .footer-provider {
+  display: none !important;
+}
+
+/* ------------------------------
+   4) Header / Hero
+   ------------------------------ */
+
+body .registration-header,
+body .header,
+body .njk-header,
+body .page-header,
+body .event-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 0 0 26px !important;
+  padding: 0 !important;
+  color: var(--t100-text) !important;
+}
+
+body .registration-header img,
+body .header img,
+body .njk-header img,
+body .page-header img {
+  max-height: 44px;
+  filter: brightness(1.05) contrast(1.05);
+}
+
+/* Page title */
+body h1,
+body .page-title,
+body .registration-header h1,
+body .header h1 {
+  margin: 0 !important;
+  font-family: var(--t100-font-head) !important;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-size: 30px;
+  line-height: 1.05;
+}
+
+/* Subtitles */
+body .page-subtitle,
+body .subtitle,
+body .registration-header p,
+body .header p {
+  margin: 6px 0 0 !important;
+  color: var(--t100-text-2) !important;
+  font-size: 14px;
+}
+
+/* Optional meta pills (date / location) */
+.t100-meta,
+body .event-meta,
+body .header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.t100-meta span,
+body .event-meta span,
+body .header-meta span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--t100-gold-border);
+  background: linear-gradient(90deg, rgba(245, 178, 0, 0.18), rgba(245, 178, 0, 0.03));
+}
+
+/* ------------------------------
+   5) Main Card (Registration Step Container)
+   ------------------------------ */
+
+body .registration-card,
+body .registration-form,
+body .form-panel,
+body .content-card,
+body .card,
+body .panel,
+body .njk-card,
+body .njk-panel,
+body .step-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--t100-border) !important;
+  border-radius: var(--t100-r-lg) !important;
+  box-shadow: var(--t100-shadow) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 28px 26px 26px !important;
+  overflow: hidden;
+}
+
+/* Subtle diagonal highlight */
+body .registration-card::before,
+body .registration-form::before,
+body .form-panel::before,
+body .content-card::before,
+body .card::before,
+body .panel::before,
+body .njk-card::before,
+body .njk-panel::before,
+body .step-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(245, 178, 0, 0.26), transparent 40%, rgba(255, 255, 255, 0.18));
+  opacity: 0.18;
+}
+
+/* Section titles */
+body h2,
+body .form-title,
+body .step-title,
+body .section-title,
+body .njk-title {
+  margin: 0 0 14px !important;
+  font-family: var(--t100-font-head) !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 18px;
+  color: var(--t100-text) !important;
+}
+
+body .description,
+body .section-description,
+body .njk-description {
+  margin: 0 0 18px !important;
+  color: var(--t100-text-2) !important;
+  font-size: 14px;
+}
+
+/* ------------------------------
+   6) Stepper / Progress
+   ------------------------------ */
+
+body .stepper,
+body .progress-steps,
+body .njk-stepper,
+body .steps,
+body .wizard-steps {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px !important;
+}
+
+body .stepper .step,
+body .progress-steps .step,
+body .njk-stepper .step,
+body .steps .step,
+body .wizard-steps .step {
+  position: relative;
+  padding: 8px 12px 8px 30px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: var(--t100-text-3);
+}
+
+body .stepper .step::before,
+body .progress-steps .step::before,
+body .njk-stepper .step::before,
+body .steps .step::before,
+body .wizard-steps .step::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Active */
+body .stepper .step.is-active,
+body .progress-steps .step.active,
+body .njk-stepper .step.active,
+body .steps .step.active,
+body .wizard-steps .step.active {
+  background: var(--t100-gold-soft);
+  border-color: var(--t100-gold-border);
+  color: var(--t100-text);
+  font-weight: 700;
+}
+
+body .stepper .step.is-active::before,
+body .progress-steps .step.active::before,
+body .njk-stepper .step.active::before,
+body .steps .step.active::before,
+body .wizard-steps .step.active::before {
+  background: var(--t100-gold);
+}
+
+/* ------------------------------
+   7) Competition / Product Tiles
+   ------------------------------ */
+
+body .competition-list,
+body .product-list,
+body .options,
+body .njk-options,
+body .cards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0 0 18px !important;
+}
+
+body .competition-card,
+body .product-card,
+body .option-card,
+body .option,
+body .njk-option,
+body .card-option {
+  position: relative;
+  border-radius: var(--t100-r-md) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding: 18px 16px 16px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+body .competition-card:hover,
+body .product-card:hover,
+body .option-card:hover,
+body .option:hover,
+body .njk-option:hover,
+body .card-option:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--t100-shadow-subtle);
+  border-color: var(--t100-gold-border) !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Title / distance */
+body .competition-card-title,
+body .product-card-title,
+body .option-title,
+body .njk-option-title {
+  font-family: var(--t100-font-head) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 15px;
+  color: var(--t100-text) !important;
+}
+
+/* Meta text */
+body .competition-card-meta,
+body .product-card-meta,
+body .option-meta,
+body .njk-option-meta {
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--t100-text-2) !important;
+}
+
+/* Price */
+body .competition-card-price,
+body .product-card-price,
+body .option-price,
+body .njk-option-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--t100-text) !important;
+}
+
+/* "Tag" pill */
+body .competition-card-tag,
+body .product-card-tag,
+body .option-tag,
+body .njk-option-tag {
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(245, 178, 0, 0.16);
+  border: 1px solid rgba(245, 178, 0, 0.45);
+  color: var(--t100-text);
+}
+
+/* Make embedded radio/checkbox cover entire card for easy click */
+body .competition-card input[type="radio"],
+body .product-card input[type="radio"],
+body .option-card input[type="radio"],
+body .option input[type="radio"],
+body .njk-option input[type="radio"],
+body .competition-card input[type="checkbox"],
+body .product-card input[type="checkbox"],
+body .option-card input[type="checkbox"],
+body .option input[type="checkbox"],
+body .njk-option input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Selected state: modern outline (with :has support) */
+body .competition-card:has(input[type="radio"]:checked),
+body .product-card:has(input[type="radio"]:checked),
+body .option-card:has(input[type="radio"]:checked),
+body .option:has(input[type="radio"]:checked),
+body .njk-option:has(input[type="radio"]:checked),
+body .competition-card:has(input[type="checkbox"]:checked),
+body .product-card:has(input[type="checkbox"]:checked),
+body .option-card:has(input[type="checkbox"]:checked),
+body .option:has(input[type="checkbox"]:checked),
+body .njk-option:has(input[type="checkbox"]:checked) {
+  border-color: var(--t100-gold) !important;
+  box-shadow: 0 0 0 1px rgba(245, 178, 0, 0.65), var(--t100-shadow-subtle) !important;
+  background: rgba(245, 178, 0, 0.10) !important;
+}
+
+/* Fallback indicator (if you add a .selection-indicator span) */
+body .selection-indicator {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body .selection-indicator::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* ------------------------------
+   8) Form Fields
+   ------------------------------ */
+
+body form label,
+body .form label,
+body .field label {
+  display: block;
+  margin: 0 0 6px !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--t100-text-2) !important;
+}
+
+body form label .required,
+body .field-required-indicator,
+body .required {
+  color: var(--t100-gold) !important;
+}
+
+/* Inputs */
+body input[type="text"],
+body input[type="email"],
+body input[type="tel"],
+body input[type="number"],
+body input[type="password"],
+body input[type="date"],
+body input[type="time"],
+body select,
+body textarea {
+  width: 100% !important;
+  padding: 11px 12px !important;
+  border-radius: var(--t100-r-sm) !important;
+  border: 1px solid var(--t100-input-border) !important;
+  background: var(--t100-input-bg) !important;
+  color: var(--t100-text) !important;
+  font-size: 14px !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+body input::placeholder,
+body textarea::placeholder {
+  color: rgba(233, 237, 246, 0.45) !important;
+}
+
+/* Focus */
+body input:focus,
+body select:focus,
+body textarea:focus {
+  outline: none !important;
+  background: var(--t100-input-bg-focus) !important;
+  border-color: rgba(245, 178, 0, 0.75) !important;
+  box-shadow: 0 0 0 3px var(--t100-focus) !important;
+}
+
+/* Checkbox/radio styling */
+body .checkbox-group,
+body .radio-group,
+body .choices,
+body .options-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+body .checkbox-group label,
+body .radio-group label,
+body .choices label,
+body .options-inline label {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--t100-text) !important;
+}
+
+body input[type="checkbox"],
+body input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--t100-gold);
+}
+
+/* Help text / hints */
+body .field-hint,
+body .help-text,
+body .hint,
+body .form-hint {
+  margin: 6px 0 0 !important;
+  font-size: 12px;
+  color: var(--t100-text-3) !important;
+}
+
+/* Errors */
+body .field-error,
+body .invalid-feedback,
+body .error-message,
+body .error {
+  margin: 6px 0 0 !important;
+  font-size: 12px;
+  color: var(--t100-error) !important;
+}
+
+body input.error,
+body select.error,
+body textarea.error,
+body .is-invalid input,
+body .is-invalid select,
+body .is-invalid textarea {
+  border-color: rgba(255, 77, 79, 0.9) !important;
+  background: rgba(255, 77, 79, 0.10) !important;
+  box-shadow: none !important;
+}
+
+/* ------------------------------
+   9) Buttons
+   ------------------------------ */
+
+body .btn,
+body button,
+body input[type="submit"],
+body .primary-button,
+body .next-button,
+body .cta {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--t100-text-dark) !important;
+  background: linear-gradient(135deg, var(--t100-gold), var(--t100-gold-2)) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+body .btn:hover,
+body button:hover,
+body input[type="submit"]:hover,
+body .primary-button:hover,
+body .next-button:hover,
+body .cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+}
+
+body .btn:active,
+body button:active,
+body input[type="submit"]:active,
+body .primary-button:active,
+body .next-button:active,
+body .cta:active {
+  transform: translateY(0);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+
+/* Disabled */
+body .btn[disabled],
+body button[disabled],
+body input[type="submit"][disabled],
+body .is-disabled .btn {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Secondary (back/cancel) */
+body .btn-secondary,
+body .secondary-button,
+body .back-button,
+body .btn--secondary {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: var(--t100-text) !important;
+  box-shadow: none !important;
+}
+
+body .btn-secondary:hover,
+body .secondary-button:hover,
+body .back-button:hover,
+body .btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Footer action row */
+body .form-footer,
+body .registration-footer,
+body .footer-actions,
+body .actions {
+  margin-top: 22px !important;
+  display: flex !important;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ------------------------------
+   10) Summary / Review
+   ------------------------------ */
+
+body .summary-card,
+body .review-panel,
+body .order-summary,
+body .checkout-summary {
+  margin-top: 16px !important;
+  padding: 18px 16px !important;
+  border-radius: var(--t100-r-md) !important;
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(245, 178, 0, 0.22) !important;
+  box-shadow: var(--t100-shadow-soft) !important;
+}
+
+body .summary-row,
+body .summary-line,
+body .line-item {
+  display: flex !important;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+body .summary-row:last-child,
+body .summary-line:last-child,
+body .line-item:last-child {
+  border-bottom: none;
+}
+
+body .summary-label,
+body .line-label {
+  color: var(--t100-text-3) !important;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+body .summary-value,
+body .line-value {
+  color: var(--t100-text) !important;
+  font-weight: 600;
+}
+
+/* Total */
+body .summary-total,
+body .total {
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(245, 178, 0, 0.35) !important;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body .summary-total-amount,
+body .total-amount {
+  font-size: 18px !important;
+  font-weight: 900 !important;
+}
+
+/* ------------------------------
+   11) Success / Confirmation
+   ------------------------------ */
+
+body .success-wrapper,
+body .registration-success,
+body .confirmation,
+body .success {
+  text-align: center;
+  padding: 40px 20px !important;
+  border-radius: var(--t100-r-lg) !important;
+  background:
+    radial-gradient(650px 350px at 50% 0%, rgba(245, 178, 0, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.38), rgba(0,0,0,0.62)) !important;
+  border: 1px solid rgba(245, 178, 0, 0.22) !important;
+  box-shadow: var(--t100-shadow) !important;
+}
+
+body .success-title,
+body .confirmation-title {
+  font-family: var(--t100-font-head) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 22px;
+  margin: 0 0 8px !important;
+}
+
+body .success-message,
+body .confirmation-message {
+  color: var(--t100-text-2) !important;
+  margin: 0 !important;
+}
+
+/* ------------------------------
+   12) Mobile Tweaks
+   ------------------------------ */
+
+@media (max-width: 768px) {
+  body #root,
+  body .page-wrapper,
+  body .registration-wrapper,
+  body .njk-wrapper,
+  body .njk-page,
+  body .njuko-page,
+  body .app,
+  body main {
+    padding: 26px 12px 44px !important;
+  }
+
+  body h1,
+  body .page-title,
+  body .registration-header h1 {
+    font-size: 26px;
+  }
+
+  body .registration-card,
+  body .registration-form,
+  body .form-panel,
+  body .content-card,
+  body .card,
+  body .panel,
+  body .njk-card,
+  body .njk-panel,
+  body .step-card {
+    padding: 20px 16px 18px !important;
+  }
+
+  body .form-footer,
+  body .registration-footer,
+  body .footer-actions,
+  body .actions {
+    justify-content: stretch;
+  }
+
+  body .form-footer .btn,
+  body .registration-footer .btn,
+  body .footer-actions .btn,
+  body .actions .btn,
+  body button,
+  body input[type="submit"] {
+    flex: 1 1 auto;
+  }
+}
+
+/* =====================================================================
+   End of stylesheet
+   ===================================================================== */
